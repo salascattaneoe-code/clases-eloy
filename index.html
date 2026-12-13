@@ -316,8 +316,8 @@
                                 <button type="button" onclick="selectOption('goal', 'Hacer tarea / TP', this)" class="option-goal flex items-center justify-center gap-2 p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 transition-all cursor-pointer">
                                     <i data-lucide="book-open" class="w-4 h-4 text-slate-400 shrink-0"></i> Hacer tarea / TP
                                 </button>
-                                <button type="button" onclick="selectOption('goal', 'Entender un tema desde cero', this)" class="option-goal flex items-center justify-center gap-2 p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 transition-all cursor-pointer">
-                                    <i data-lucide="lightbulb" class="w-4 h-4 text-slate-400 shrink-0"></i> Entender desde cero
+                                <button type="button" onclick="selectOption('goal', 'Repaso de un tema', this)" class="option-goal flex items-center justify-center gap-2 p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 transition-all cursor-pointer">
+                                    <i data-lucide="lightbulb" class="w-4 h-4 text-slate-400 shrink-0"></i> Repaso de un tema
                                 </button>
                             </div>
                         </div>
@@ -337,7 +337,7 @@
                                 <label class="block text-sm font-bold text-slate-900">Elegí el día</label>
                                 <span class="text-xs text-slate-500">Próximos días</span>
                             </div>
-                            <div id="days-container" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
+                            <div id="days-container" class="grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
                         </div>
 
                         <div>
@@ -855,12 +855,22 @@
         // ------------------------------------------
         // TURNERO: PASO 2 (CALENDARIO DINÁMICO)
         // ------------------------------------------
+        // Mínimo 24 horas de anticipación y máximo 7 días
+        function enPlazo(iso, hora) {
+            const turno = new Date(`${iso}T${hora.padStart(5, '0')}`);
+            const minimo = new Date(Date.now() + 24 * 60 * 60 * 1000);
+            const maximo = new Date();
+            maximo.setDate(maximo.getDate() + 7);
+            maximo.setHours(23, 59, 59, 999);
+            return turno >= minimo && turno <= maximo;
+        }
+
         function renderDynamicCalendar() {
             generatedCalendarDays = [];
             const dayNamesShort = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
             const today = new Date();
 
-            for (let i = 0; i < 14 && generatedCalendarDays.length < 6; i++) {
+            for (let i = 0; i <= 7; i++) {
                 const d = new Date(today);
                 d.setDate(today.getDate() + i);
                 const dow = d.getDay();
@@ -868,14 +878,15 @@
                 const dayConfig = appData.weeklySchedule[dow];
                 const isBlocked = appData.blockedDates.includes(iso);
 
-                if (dayConfig && dayConfig.enabled && dayConfig.slots.length > 0) {
+                const slots = (dayConfig?.enabled ? dayConfig.slots : []).filter(t => enPlazo(iso, t));
+                if (slots.length > 0) {
                     generatedCalendarDays.push({
                         iso,
                         short: dayNamesShort[dow],
                         num: d.getDate(),
                         label: formatDateLabel(iso),
                         blocked: isBlocked,
-                        slots: [...dayConfig.slots].sort()
+                        slots: slots.sort()
                     });
                 }
             }
@@ -887,6 +898,8 @@
 
             const availableDays = generatedCalendarDays.filter(d => !d.blocked);
             if (availableDays.length === 0) {
+                bookingState.dateISO = '';
+                bookingState.time = '';
                 daysContainer.innerHTML = `<p class="col-span-full text-sm text-slate-500 p-4 bg-slate-50 rounded-xl border border-slate-200">No hay días disponibles en este momento.</p>`;
                 return;
             }
@@ -1033,6 +1046,13 @@
                 return;
             }
             errorEl.classList.add('hidden');
+
+            if (!bookingState.time || !enPlazo(bookingState.dateISO, bookingState.time)) {
+                bookingState.time = '';
+                goToStep(2);
+                showToast('Ese horario ya no está disponible. Elegí otro.');
+                return;
+            }
 
             bookingState.studentName = name;
             bookingState.whatsapp = whatsapp;
