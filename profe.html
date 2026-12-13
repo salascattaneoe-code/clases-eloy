@@ -236,6 +236,11 @@
                             </div>
                         </div>
 
+                        <h3 class="text-base font-extrabold text-slate-900">Precios y modalidad</h3>
+                        <label class="block text-sm font-bold text-slate-900 space-y-1.5"><span>Valor por hora</span><input type="text" id="price-input" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></label>
+                        <label class="block text-sm font-bold text-slate-900 space-y-1.5"><span>Reserva de turno</span><textarea id="booking-text-input" rows="4" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea></label>
+                        <label class="block text-sm font-bold text-slate-900 space-y-1.5"><span>Política de cancelación</span><textarea id="cancel-text-input" rows="4" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea></label>
+                        <label class="block text-sm font-bold text-slate-900 space-y-1.5"><span>Alias de Mercado Pago</span><input type="text" id="alias-input" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></label>
                         <div class="pt-2 flex justify-end">
                             <button type="button" onclick="saveProfileSettings()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700 shadow-sm transition-colors cursor-pointer">
                                 <i data-lucide="save" class="w-4 h-4"></i> Guardar cambios
@@ -310,6 +315,10 @@
                 whatsapp: '5491155443322',
                 meetLink: 'https://meet.google.com/new',
                 photoDataUrl: '',
+                price: '$11.999',
+                bookingText: 'Las clases funcionan con pago por adelantado. Una vez recibido el comprobante, queda bloqueado tu horario y te envío el enlace de la videollamada.',
+                cancelText: 'Si necesitás reprogramar o cancelar una clase, podés hacerlo sin problema avisando con al menos 24 horas de anticipación (el pago queda a favor para el nuevo horario). En caso de avisar con menos de 24 horas o no conectarse, el pago de la reserva se pierde.',
+                alias: 'apoyo.clases.eloy',
                 pin: '1234'
             },
             weeklySchedule: {
@@ -788,6 +797,10 @@
             document.getElementById('profile-bio-input').value = appData.profile.bio || defaultData.profile.bio;
             document.getElementById('profile-meet-input').value = appData.profile.meetLink || 'https://meet.google.com/new';
 
+            document.getElementById('price-input').value = appData.profile.price;
+            document.getElementById('booking-text-input').value = appData.profile.bookingText;
+            document.getElementById('cancel-text-input').value = appData.profile.cancelText;
+            document.getElementById('alias-input').value = appData.profile.alias;
             const preview = document.getElementById('profe-photo-preview');
             if (appData.profile.photoDataUrl) {
                 preview.innerHTML = `<img src="${appData.profile.photoDataUrl}" alt="Foto de ${name}" class="w-full h-full object-cover">`;
@@ -830,6 +843,10 @@
         }
 
         async function saveProfileSettings() {
+            appData.profile.price = document.getElementById('price-input').value.trim() || defaultData.profile.price;
+            appData.profile.bookingText = document.getElementById('booking-text-input').value.trim() || defaultData.profile.bookingText;
+            appData.profile.cancelText = document.getElementById('cancel-text-input').value.trim() || defaultData.profile.cancelText;
+            appData.profile.alias = document.getElementById('alias-input').value.trim() || defaultData.profile.alias;
             appData.profile.name = document.getElementById('profile-name-input').value.trim() || 'Eloy';
             appData.profile.whatsapp = document.getElementById('profile-whatsapp-input').value.trim();
             appData.profile.pin = document.getElementById('profile-pin-input').value.trim() || '1234';
