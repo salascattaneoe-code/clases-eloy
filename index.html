@@ -1146,7 +1146,28 @@
             toggleFaq,
             copyTextToClipboard
         });
+        const confirmarOriginal = confirmBooking;
+        let guardando = false;
 
+        window.confirmBooking = async () => {
+            if (guardando) return;
+            guardando = true;
+
+            const boton = document.querySelector('[onclick="confirmBooking()"]');
+            const textoOriginal = boton.innerHTML;
+            boton.disabled = true;
+            boton.style.opacity = '0.6';
+            boton.textContent = 'Guardando...';
+
+            try {
+                await confirmarOriginal();
+            } finally {
+                guardando = false;
+                boton.disabled = false;
+                boton.style.opacity = '';
+                boton.innerHTML = textoOriginal;
+            }
+        };
         window.addEventListener('load', initApp);
     </script>
 </body>
