@@ -211,13 +211,13 @@
                     <p id="price-value" class="text-4xl font-extrabold text-indigo-600"></p>
                 </div>
                 <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-2">
-                        <h3 class="font-bold text-slate-900">Reserva de turno</h3>
-                        <p id="price-booking" class="text-sm text-slate-600 leading-relaxed whitespace-pre-line break-words"></p>
-                    </div>
+                    <h3 class="font-bold text-slate-900">Reserva de turno</h3>
+                    <p id="price-booking" class="text-sm text-slate-600 leading-relaxed whitespace-pre-line break-words"></p>
+                </div>
                 <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-2">
-                        <h3 class="font-bold text-slate-900">Política de cancelación</h3>
-                        <p id="price-cancel" class="text-sm text-slate-600 leading-relaxed whitespace-pre-line break-words"></p>
-                    </div>
+                    <h3 class="font-bold text-slate-900">Política de cancelación</h3>
+                    <p id="price-cancel" class="text-sm text-slate-600 leading-relaxed whitespace-pre-line break-words"></p>
+                </div>
                 <div class="bg-emerald-50 rounded-2xl p-6 border border-emerald-200 text-center space-y-3">
                     <p class="text-sm text-slate-700">Para confirmar el turno, este es mi alias de Mercado Pago:</p>
                     <p id="price-alias" class="text-xl font-extrabold text-emerald-700 break-all"></p>
@@ -400,7 +400,7 @@
                                     <i data-lucide="file-up" class="w-5 h-5"></i>
                                 </div>
                                 <span class="text-sm font-semibold text-slate-700">Tocá para subir un PDF o foto</span>
-                                <span class="text-xs text-slate-500">Formatos: .PDF, JPG, PNG (máx. 650 KB)</span>
+                                <span class="text-xs text-slate-500">Formatos: PDF, JPG, PNG (máx. 650 KB)</span>
                                 <input type="file" id="input-file" accept=".pdf,image/*" class="hidden" onchange="handleFileSelect(this)">
                             </label>
 
@@ -416,6 +416,20 @@
                                     <i data-lucide="trash-2" class="w-4 h-4"></i>
                                 </button>
                             </div>
+                        </div>
+
+                        <!-- Defensa anti-bots: honeypot oculto + verificación matemática -->
+                        <div class="hidden" aria-hidden="true">
+                            <label for="bot-honeypot">Sitio web</label>
+                            <input type="text" id="bot-honeypot" name="website" tabindex="-1" autocomplete="off">
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <label for="bot-math-answer" class="text-xs sm:text-sm font-semibold text-slate-700 flex items-center gap-2">
+                                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                                <span>Verificación rápida: ¿cuánto es <strong id="bot-math-prompt" class="text-slate-900">4 + 3</strong>? *</span>
+                            </label>
+                            <input type="number" id="bot-math-answer" inputmode="numeric" placeholder="Resultado" class="w-full sm:w-28 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold text-center focus:outline-none focus:ring-2 focus:ring-indigo-500">
                         </div>
 
                         <p id="step3-error" class="hidden text-xs font-semibold text-rose-600 flex items-center gap-1">
@@ -487,7 +501,6 @@
                     <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Dudas comunes</span>
                     <h2 class="mt-2 text-3xl font-extrabold text-slate-900">Preguntas frecuentes</h2>
                 </div>
-
                 <div class="space-y-3">
                     <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/50">
                         <button type="button" onclick="toggleFaq(1)" class="w-full flex items-center justify-between p-5 text-left font-bold text-slate-900 text-sm sm:text-base hover:bg-slate-50 transition-colors cursor-pointer">
@@ -498,7 +511,6 @@
                             Las clases se pagan por adelantado al alias de Mercado Pago que figura en <a href="#precios" class="underline text-indigo-600">Precios</a>.
                         </div>
                     </div>
-
                     <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/50">
                         <button type="button" onclick="toggleFaq(2)" class="w-full flex items-center justify-between p-5 text-left font-bold text-slate-900 text-sm sm:text-base hover:bg-slate-50 transition-colors cursor-pointer">
                             <span>¿Cómo hago si necesito reprogramar o cancelar?</span>
@@ -508,7 +520,6 @@
                             Podés reprogramar sin costo avisando por WhatsApp con al menos <strong>24 horas de anticipación</strong> para liberar ese horario para otro alumno.
                         </div>
                     </div>
-
                     <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/50">
                         <button type="button" onclick="toggleFaq(3)" class="w-full flex items-center justify-between p-5 text-left font-bold text-slate-900 text-sm sm:text-base hover:bg-slate-50 transition-colors cursor-pointer">
                             <span>¿Sirve para preparar pruebas o recuperatorios?</span>
@@ -518,7 +529,6 @@
                             ¡Sí! Podemos repasar los temas clave de la evaluación, resolver modelos de prueba y despejar las dudas puntuales antes del examen.
                         </div>
                     </div>
-
                     <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/50">
                         <button type="button" onclick="toggleFaq(4)" class="w-full flex items-center justify-between p-5 text-left font-bold text-slate-900 text-sm sm:text-base hover:bg-slate-50 transition-colors cursor-pointer">
                             <span>¿Cómo puedo enviar la tarea, guía o carpeta antes de la clase?</span>
@@ -542,7 +552,6 @@
                             <!-- Renderizado dinámicamente -->
                         </div>
                     </div>
-
                     <!-- Texto Sobre mí -->
                     <div class="space-y-3 text-center md:text-left">
                         <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Sobre mí</span>
@@ -596,8 +605,6 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- LÓGICA JAVASCRIPT Y LOCALSTORAGE           -->
-    <!-- ========================================== -->
     <!-- LÓGICA JAVASCRIPT CON FIREBASE EN TIEMPO REAL -->
     <!-- ========================================== -->
     <script type="module">
@@ -617,6 +624,7 @@
             messagingSenderId: "807258450401",
             appId: "1:807258450401:web:f670cdaed8266a7e1a4aa0"
         };
+
         const firebaseConfig = typeof __firebase_config !== 'undefined'
             ? JSON.parse(__firebase_config)
             : vercelFirebaseConfig;
@@ -651,6 +659,7 @@
         let currentUser = null;
         let appData = JSON.parse(JSON.stringify(defaultData));
         let generatedCalendarDays = [];
+        let expectedBotSum = 7;
 
         const bookingState = {
             subject: 'Matemática',
@@ -667,6 +676,16 @@
             file: null,
             meetLink: ''
         };
+
+        function refreshBotMathChallenge() {
+            const a = Math.floor(Math.random() * 6) + 2;
+            const b = Math.floor(Math.random() * 5) + 1;
+            expectedBotSum = a + b;
+            const promptEl = document.getElementById('bot-math-prompt');
+            const inputEl = document.getElementById('bot-math-answer');
+            if (promptEl) promptEl.textContent = `${a} + ${b}`;
+            if (inputEl) inputEl.value = '';
+        }
 
         function formatDateLabel(iso) {
             const [y, m, d] = iso.split('-').map(Number);
@@ -688,7 +707,6 @@
             try {
                 const app = initializeApp(firebaseConfig);
                 db = getFirestore(app);
-
                 startRealtimeListeners();
             } catch (error) {
                 console.error('Error conectando con Firebase:', error);
@@ -713,7 +731,8 @@
                     }
                 }
             }, (error) => {
-                console.error('Error leyendo configuración:', error); showToast('No se pudo leer configuración. Revisá las reglas de Firestore.');
+                console.error('Error leyendo configuración:', error);
+                showToast('No se pudo leer configuración. Revisá las reglas de Firestore.');
             });
 
             // Escuchar reservas en tiempo real para bloquear horarios ya tomados
@@ -724,7 +743,8 @@
                     renderDynamicCalendar();
                 }
             }, (error) => {
-                console.error('Error leyendo reservas:', error); showToast('No se pudo leer reservas. Revisá las reglas de Firestore.');
+                console.error('Error leyendo reservas:', error);
+                showToast('No se pudo leer reservas. Revisá las reglas de Firestore.');
             });
         }
 
@@ -737,9 +757,19 @@
             document.getElementById('about-profe-bio').textContent = appData.profile.bio || defaultData.profile.bio;
             document.getElementById('footer-brand-name').textContent = `Clases con ${name} • Matemática & Inglés`;
             document.getElementById('conf-profe-name').textContent = name;
+
             const p = appData.profile;
-            const textos = { 'price-value': p.price, 'price-booking': p.bookingText, 'price-cancel': p.cancelText, 'price-alias': p.alias, 'conf-price': p.price, 'conf-alias': p.alias };
-            for (const [id, texto] of Object.entries(textos)) document.getElementById(id).textContent = texto;
+            const textos = {
+                'price-value': p.price,
+                'price-booking': p.bookingText,
+                'price-cancel': p.cancelText,
+                'price-alias': p.alias,
+                'conf-price': p.price,
+                'conf-alias': p.alias
+            };
+            for (const [id, texto] of Object.entries(textos)) {
+                document.getElementById(id).textContent = texto;
+            }
 
             const navAvatar = document.getElementById('nav-avatar-wrapper');
             const photoWrapper = document.getElementById('about-photo-wrapper');
@@ -771,9 +801,7 @@
             document.getElementById('mobile-menu').classList.toggle('hidden');
         }
 
-        // ------------------------------------------
         // TURNERO: PASO 1
-        // ------------------------------------------
         function selectOption(field, value, btnElement) {
             bookingState[field] = value;
             document.querySelectorAll(`.option-${field}`).forEach(btn => {
@@ -830,7 +858,6 @@
             document.getElementById('booking-step-3').classList.add('hidden');
             document.getElementById('booking-confirmation').classList.add('hidden');
             document.getElementById('booking-progress-bar').classList.remove('hidden');
-
             document.getElementById(`booking-step-${step}`).classList.remove('hidden');
             document.getElementById('progress-fill').style.width = `${(step / 3) * 100}%`;
 
@@ -840,6 +867,7 @@
 
             if (step === 2) renderDynamicCalendar();
             if (step === 3) {
+                refreshBotMathChallenge();
                 const levelDisplay = bookingState.level === 'Primaria'
                     ? `Primaria (${bookingState.primaryGrade})`
                     : bookingState.level;
@@ -848,13 +876,11 @@
                     <span class="px-2.5 py-1 rounded-lg bg-white border border-indigo-200">${levelDisplay}</span>
                     <span class="px-2.5 py-1 rounded-lg bg-white border border-indigo-200">${bookingState.dateLabel} • ${bookingState.time} hs</span>
                 `;
+                lucide.createIcons();
             }
-            lucide.createIcons();
         }
 
-        // ------------------------------------------
         // TURNERO: PASO 2 (CALENDARIO DINÁMICO)
-        // ------------------------------------------
         // Mínimo 24 horas de anticipación y máximo 7 días
         function enPlazo(iso, hora) {
             const turno = new Date(`${iso}T${hora.padStart(5, '0')}`);
@@ -877,8 +903,8 @@
                 const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
                 const dayConfig = appData.weeklySchedule[dow];
                 const isBlocked = appData.blockedDates.includes(iso);
-
                 const slots = (dayConfig?.enabled ? dayConfig.slots : []).filter(t => enPlazo(iso, t));
+
                 if (slots.length > 0) {
                     generatedCalendarDays.push({
                         iso,
@@ -913,7 +939,6 @@
             generatedCalendarDays.forEach(day => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
-
                 if (day.blocked) {
                     btn.disabled = true;
                     btn.className = 'flex flex-col items-center justify-center py-3 px-2 rounded-xl border border-slate-200 bg-slate-100 text-slate-400 cursor-not-allowed';
@@ -951,7 +976,6 @@
                 const isBooked = appData.bookings.some(b => b.dateISO === activeDay.iso && b.time === slotTime);
                 const btn = document.createElement('button');
                 btn.type = 'button';
-
                 if (isBooked) {
                     btn.disabled = true;
                     btn.className = 'py-3 px-4 rounded-xl border border-slate-200 bg-slate-100 text-slate-400 text-sm font-medium cursor-not-allowed flex items-center justify-between';
@@ -982,9 +1006,7 @@
             goToStep(3);
         }
 
-        // ------------------------------------------
         // TURNERO: PASO 3 (ARCHIVO PDF / IMAGEN Y CONFIRMACIÓN)
-        // ------------------------------------------
         function handleFileSelect(input) {
             const file = input.files && input.files[0];
             if (!file) return;
@@ -1022,7 +1044,7 @@
             sizeEl.textContent = `${(bookingState.file.size / 1024).toFixed(1)} KB`;
 
             if (bookingState.file.type === 'application/pdf' || bookingState.file.name.toLowerCase().endsWith('.pdf')) {
-                thumb.innerHTML = `<div class="flex flex-col items-center text-rose-600"><i data-lucide="file-text" class="w-6 h-6"></i><span class="text-[9px] font-extrabold">PDF</span></div>`;
+                thumb.innerHTML = '<div class="flex flex-col items-center text-rose-600"><i data-lucide="file-text" class="w-6 h-6"></i><span class="text-[9px] font-extrabold">PDF</span></div>';
             } else {
                 thumb.innerHTML = `<img src="${bookingState.file.dataUrl}" alt="Vista previa" class="w-full h-full object-cover">`;
             }
@@ -1036,6 +1058,18 @@
         }
 
         async function confirmBooking() {
+            // 1. Honeypot anti-bots (si un bot completó el campo oculto, frenamos en silencio)
+            if (document.getElementById('bot-honeypot')?.value.trim()) {
+                return;
+            }
+
+            // 2. Freno de ráfagas por navegador (60 segundos)
+            const lastSubmit = Number(localStorage.getItem('eloy_last_booking_at') || '0');
+            if (Date.now() - lastSubmit < 60000) {
+                showToast('Esperá un minuto antes de enviar otra reserva.');
+                return;
+            }
+
             const name = document.getElementById('input-student-name').value.trim();
             const whatsapp = document.getElementById('input-whatsapp').value.trim();
             const topic = document.getElementById('input-topic').value.trim();
@@ -1046,6 +1080,14 @@
                 return;
             }
             errorEl.classList.add('hidden');
+
+            // 3. Validación matemática anti-bots
+            const mathAnswer = Number(document.getElementById('bot-math-answer')?.value);
+            if (mathAnswer !== expectedBotSum) {
+                refreshBotMathChallenge();
+                showToast('El resultado de la verificación no es correcto. Intentá de nuevo.');
+                return;
+            }
 
             if (!bookingState.time || !enPlazo(bookingState.dateISO, bookingState.time)) {
                 bookingState.time = '';
@@ -1090,6 +1132,8 @@
                 appData.bookings.unshift({ id: String(Date.now()), ...newBooking });
             }
 
+            localStorage.setItem('eloy_last_booking_at', String(Date.now()));
+
             document.getElementById('booking-step-3').classList.add('hidden');
             document.getElementById('booking-progress-bar').classList.add('hidden');
             document.getElementById('booking-confirmation').classList.remove('hidden');
@@ -1101,7 +1145,7 @@
             document.getElementById('conf-student').textContent = `${newBooking.studentName} (${newBooking.booker})`;
             document.getElementById('conf-subject').textContent = `${newBooking.subject} • ${levelText}`;
             document.getElementById('conf-datetime').textContent = `${newBooking.dateLabel} a las ${newBooking.time} hs`;
-            
+
             const fileRow = document.getElementById('conf-file-row');
             if (newBooking.file) {
                 fileRow.classList.remove('hidden');
@@ -1125,17 +1169,15 @@
             goToStep(1);
         }
 
-        // ------------------------------------------
         // UTILIDADES
-        // ------------------------------------------
         function openWhatsAppModal() {
             const levelText = bookingState.level === 'Primaria'
                 ? `Primaria (${bookingState.primaryGrade})`
                 : bookingState.level;
             const fileText = bookingState.file ? `\n• Archivo adjunto: ${bookingState.file.name}` : '';
             const msg = `¡Hola ${appData.profile.name}! Reservé una clase de apoyo:\n\n• Alumno: ${bookingState.studentName} (${bookingState.booker})\n• Materia: ${bookingState.subject} - ${levelText}\n• Fecha y hora: ${bookingState.dateLabel} a las ${bookingState.time} hs\n• Tema: ${bookingState.topic}${fileText}\n• Valor por hora: ${appData.profile.price}\n\nTe envío el comprobante de pago.`;
-
             const cleanPhone = (appData.profile.whatsapp || '').replace(/\D/g, '');
+
             document.getElementById('whatsapp-preview-text').textContent = msg;
             document.getElementById('whatsapp-direct-link').href = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`;
             document.getElementById('whatsapp-modal').classList.remove('hidden');
@@ -1190,19 +1232,17 @@
             toggleFaq,
             copyTextToClipboard
         });
+
         const confirmarOriginal = confirmBooking;
         let guardando = false;
-
         window.confirmBooking = async () => {
             if (guardando) return;
             guardando = true;
-
             const boton = document.querySelector('[onclick="confirmBooking()"]');
             const textoOriginal = boton.innerHTML;
             boton.disabled = true;
             boton.style.opacity = '0.6';
             boton.textContent = 'Guardando...';
-
             try {
                 await confirmarOriginal();
             } finally {
@@ -1212,6 +1252,7 @@
                 boton.innerHTML = textoOriginal;
             }
         };
+
         window.addEventListener('load', initApp);
     </script>
 </body>
